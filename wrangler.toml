@@ -1,0 +1,113 @@
+name = "drosy-api"
+main = "src/index.ts"
+compatibility_date = "2026-04-17"
+
+[vars]
+ENVIRONMENT = "development"
+AUTH_CALLBACK_BASE_URL = "https://api.drosy.example"
+APP_AUTH_DEEP_LINK_BASE = "academy.nile.drosy://auth/callback"
+SUPABASE_PROJECT_URL = "https://your-project.supabase.co"
+SUPABASE_JWT_AUDIENCE = "authenticated"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "drosy"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "src/db/migrations"
+
+[[kv_namespaces]]
+binding = "CONFIG_KV"
+id = "00000000000000000000000000000000"
+preview_id = "00000000000000000000000000000000"
+
+[[queues.producers]]
+binding = "WEBHOOK_QUEUE"
+queue = "subscription-webhooks"
+
+[[queues.consumers]]
+queue = "subscription-webhooks"
+
+[triggers]
+crons = ["0 3 * * *"]
+
+# Configure these secrets with `wrangler secret put` per environment:
+# - TOKEN_SIGNING_WRAPPING_KEY
+# - PROVIDER_TOKEN_ENCRYPTION_KEY
+# - REVENUECAT_WEBHOOK_SECRET
+# - GOOGLE_CLIENT_ID
+# - GOOGLE_CLIENT_SECRET
+# - MICROSOFT_CLIENT_ID
+# - MICROSOFT_CLIENT_SECRET
+# - APPLE_CLIENT_ID
+# - APPLE_TEAM_ID
+# - APPLE_KEY_ID
+# - APPLE_PRIVATE_KEY
+#
+# Cloudflare Rate Limiting rules are provisioned outside this file. Phase 0 keeps
+# the documented policies here as operational reference:
+# - POST /v1/auth/exchange: 10 requests/minute
+# - GET /v1/auth/authorize/:provider: 5 requests/minute
+# - POST /v1/auth/refresh: 30 requests/minute
+# - POST /v1/webhooks/subscriptions/:source: 60 requests/minute
+
+[env.dev]
+name = "drosy-api-dev"
+
+[env.dev.vars]
+ENVIRONMENT = "development"
+AUTH_CALLBACK_BASE_URL = "https://api-dev.drosy.example"
+APP_AUTH_DEEP_LINK_BASE = "academy.nile.drosy://auth/callback"
+SUPABASE_PROJECT_URL = "https://your-dev-project.supabase.co"
+SUPABASE_JWT_AUDIENCE = "authenticated"
+
+[[env.dev.d1_databases]]
+binding = "DB"
+database_name = "drosy"
+database_id = "11111111-1111-1111-1111-111111111111"
+migrations_dir = "src/db/migrations"
+
+[[env.dev.kv_namespaces]]
+binding = "CONFIG_KV"
+id = "11111111111111111111111111111111"
+preview_id = "11111111111111111111111111111111"
+
+[[env.dev.queues.producers]]
+binding = "WEBHOOK_QUEUE"
+queue = "subscription-webhooks"
+
+[[env.dev.queues.consumers]]
+queue = "subscription-webhooks"
+
+[env.dev.triggers]
+crons = ["0 3 * * *"]
+
+[env.production]
+name = "drosy-api"
+
+[env.production.vars]
+ENVIRONMENT = "production"
+AUTH_CALLBACK_BASE_URL = "https://api.drosy.app"
+APP_AUTH_DEEP_LINK_BASE = "academy.nile.drosy://auth/callback"
+SUPABASE_PROJECT_URL = "https://your-production-project.supabase.co"
+SUPABASE_JWT_AUDIENCE = "authenticated"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "drosy"
+database_id = "22222222-2222-2222-2222-222222222222"
+migrations_dir = "src/db/migrations"
+
+[[env.production.kv_namespaces]]
+binding = "CONFIG_KV"
+id = "22222222222222222222222222222222"
+preview_id = "22222222222222222222222222222222"
+
+[[env.production.queues.producers]]
+binding = "WEBHOOK_QUEUE"
+queue = "subscription-webhooks"
+
+[[env.production.queues.consumers]]
+queue = "subscription-webhooks"
+
+[env.production.triggers]
+crons = ["0 3 * * *"]

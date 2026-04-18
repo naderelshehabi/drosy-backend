@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://api.drosy.app/schemas/config-v1.json",
+  "title": "Drosy Config Schema v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "configVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "publishedAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "environment": {
+      "type": "string",
+      "minLength": 1
+    },
+    "platform": {
+      "type": "string",
+      "enum": ["android", "ios", "windows", "macos"]
+    },
+    "channel": {
+      "type": "string",
+      "enum": ["stable", "beta", "internal"]
+    },
+    "minimumSupported": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": ["version"]
+    },
+    "upgradePolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": ["soft", "hard"]
+        },
+        "targetVersion": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": ["mode", "targetVersion"]
+    },
+    "features": {
+      "type": "object",
+      "properties": {
+        "accounts": { "type": "boolean" },
+        "subscriptions": { "type": "boolean" },
+        "cloudGoogle": { "type": "boolean" },
+        "cloudMicrosoft": { "type": "boolean" },
+        "cloudDropbox": { "type": "boolean" },
+        "remoteAnnouncements": { "type": "boolean" }
+      },
+      "additionalProperties": {
+        "type": "boolean"
+      }
+    },
+    "auth": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "providers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["google", "microsoft", "apple"]
+          },
+          "uniqueItems": true
+        },
+        "guestMode": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "policy": {
+              "type": "string",
+              "minLength": 1
+            },
+            "plannedRestriction": { "type": "boolean" },
+            "searchEnabled": { "type": "boolean" },
+            "transcriptionEnabled": { "type": "boolean" },
+            "maxLocalFolders": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "maxLocalFiles": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": ["enabled", "policy", "plannedRestriction"]
+        }
+      },
+      "required": ["providers", "guestMode"]
+    },
+    "plans": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1
+          },
+          "displayName": {
+            "type": "string",
+            "minLength": 1
+          },
+          "limits": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "required": ["code", "displayName", "limits"]
+      }
+    },
+    "urls": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "support": {
+          "type": "string",
+          "minLength": 1
+        },
+        "privacy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "terms": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": ["support", "privacy", "terms"]
+    },
+    "maintenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "message": {
+          "type": ["string", "null"]
+        },
+        "allowedVersions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": ["enabled", "message", "allowedVersions"]
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "configVersion",
+    "environment",
+    "platform",
+    "channel",
+    "minimumSupported",
+    "upgradePolicy",
+    "features",
+    "auth",
+    "plans",
+    "urls",
+    "maintenance"
+  ]
+}

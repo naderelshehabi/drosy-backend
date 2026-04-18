@@ -1,0 +1,22 @@
+---
+import AdminGate from '../../components/auth/AdminGate';
+import ConfigEditor from '../../components/config/ConfigEditor';
+import ConfigHistory from '../../components/config/ConfigHistory';
+import AdminLayout from '../../layouts/AdminLayout.astro';
+---
+
+<AdminLayout title="Config Management">
+  <h1>Config management</h1>
+  <AdminGate client:load>
+    <div style={{ display: 'grid', gap: '20px' }}>
+      <section class="panel">
+        <h2>Editor</h2>
+        <ConfigEditor />
+      </section>
+      <section class="panel">
+        <h2>History</h2>
+        <ConfigHistory />
+      </section>
+    </div>
+  </AdminGate>
+</AdminLayout>

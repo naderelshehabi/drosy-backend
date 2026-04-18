@@ -1,0 +1,17 @@
+---
+import AdminGate from '../../components/auth/AdminGate';
+import ConfigDiff from '../../components/config/ConfigDiff';
+import AdminLayout from '../../layouts/AdminLayout.astro';
+
+const { id } = Astro.params;
+---
+
+<AdminLayout title="Config Detail">
+  <h1>Config detail</h1>
+  <p>Document ID: <strong>{id}</strong></p>
+  <AdminGate client:load>
+    <section class="panel">
+      <ConfigDiff configId={id} />
+    </section>
+  </AdminGate>
+</AdminLayout>
